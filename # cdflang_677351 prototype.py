@@ -1,7 +1,4 @@
-# cdflang_677351
-# Upgraded multi-line mini-language interpreter
 
-# Personalized constants
 K1 = 17
 K2 = 13
 K3 = 15
@@ -10,12 +7,11 @@ THRESHOLD = 17
 WEIGHT = 7
 TAG = "jogu"
 
-# ---------------- TOKENIZER ----------------
+
 
 def tokenize(program):
     return program.replace('(', ' ( ').replace(')', ' ) ').split()
 
-# ---------------- PARSER ----------------
 
 def parse(tokens):
     def parse_expr():
@@ -41,11 +37,10 @@ def parse(tokens):
         program.append(parse_expr())
     return program
 
-# ---------------- SYMBOL TABLE ----------------
+
 
 symbol_table = {}
 
-# ---------------- EXECUTION ENGINE ----------------
 
 def eval_expr(expr):
     if isinstance(expr, int):
@@ -119,14 +114,13 @@ def eval_expr(expr):
     else:
         raise Exception(f"Unknown operation: {op}")
 
-# Execute full program (multiple expressions)
+
 def execute(program):
     result = None
     for expr in program:
         result = eval_expr(expr)
     return result
 
-# ---------------- SAMPLE PROGRAM ----------------
 
 sample_program = """
 (let x 17)
@@ -136,7 +130,6 @@ sample_program = """
 (if z (call inc z) (sub z 7))
 """
 
-# ---------------- RUN ----------------
 
 print("--- TOKEN STREAM ---")
 tokens = tokenize(sample_program)
@@ -160,23 +153,20 @@ for k, v in symbol_table.items():
 print("\n--- SIGNATURE ---")
 print("CDF:1321132|REG:677351|DOMAIN:CustomLang|TAG:jogu|IMPL:Python")
 
-# ---------------- NEGATIVE TESTS ----------------
 
 print("\n--- NEGATIVE TESTS ---")
 
-# 1. Syntax Error
+
 try:
     parse(['(', 'let', 'x', '5'])
 except Exception as e:
     print("Syntax Error Test:", e)
 
-# 2. Scope Error
 try:
     eval_expr(['add', 'a', 5])
 except Exception as e:
     print("Scope Error Test:", e)
 
-# 3. Runtime Error
 try:
     eval_expr(['div', 5, 0])
 except Exception as e:
