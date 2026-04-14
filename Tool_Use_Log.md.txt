@@ -1,0 +1,49 @@
+# Tool Use Log
+
+## Tools Used
+
+- ChatGPT (OpenAI)
+  - Used to design and generate:
+    - Interpreter structure
+    - Tokenizer and parser
+    - Execution engine
+    - Error handling mechanisms
+    - Documentation (README and explanations)
+
+---
+
+## Development Process
+
+1. Designed a simple mini-language using prefix notation
+2. Implemented tokenizer to break input into tokens
+3. Built parser to generate structured representation
+4. Developed execution engine to simulate program behavior
+5. Added symbol table for variable and function tracking
+6. Implemented control structures and abstraction
+7. Integrated error handling mechanisms
+8. Created negative test cases
+9. Added personalized constants and signature
+
+---
+
+## Testing
+
+- Tested using Python 3.x
+- Verified:
+  - Correct execution of sample program
+  - Proper error handling
+  - Symbol table correctness
+
+---
+
+## Modifications
+
+- Adjusted code to support multi-line programs
+- Improved robustness (infinite loop detection)
+- Enhanced output formatting for clarity
+
+---
+
+## Declaration
+
+This work reflects my understanding of programming language implementation concepts, with tool assistance used for guidance and structure.
